@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>清明追思 — 虛擬墓園</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Loading Screen -->
+  <div id="loading-screen">
+    <div class="loading-inner">
+      <div class="lantern-spin">🏮</div>
+      <h1>清明追思</h1>
+      <p>虛擬墓園 · 多人祭祀空間</p>
+      <div class="loading-bar"><div class="loading-fill" id="loading-fill"></div></div>
+      <p id="loading-text">正在載入場景…</p>
+    </div>
+  </div>
+
+  <!-- Name Entry Modal -->
+  <div id="name-modal" class="hidden">
+    <div class="modal-box">
+      <h2>🏮 進入墓園</h2>
+      <p>請輸入您的名稱以進入祭祀空間</p>
+      <input type="text" id="player-name-input" placeholder="訪客姓名" maxlength="20" />
+      <button id="enter-btn">進入 →</button>
+    </div>
+  </div>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div id="compass">北 ↑</div>
+    <div id="player-count">👥 <span id="pc-num">1</span> 人在線</div>
+    <div id="controls-hint">
+      <span>WASD 移動</span>
+      <span>滑鼠 視角</span>
+      <span>點擊 互動</span>
+      <span>E 上香</span>
+    </div>
+  </div>
+
+  <!-- Interaction Panel (shows when near a grave) -->
+  <div id="interaction-panel" class="hidden">
+    <div id="grave-info">
+      <div id="grave-name-display"></div>
+      <div id="grave-dates-display"></div>
+    </div>
+    <div id="action-buttons">
+      <button class="action-btn" data-action="incense" title="點香祭拜">
+        <span class="btn-icon">🕯️</span>
+        <span class="btn-label">上香</span>
+      </button>
+      <button class="action-btn" data-action="clean" title="清掃墓地">
+        <span class="btn-icon">🧹</span>
+        <span class="btn-label">掃墓</span>
+      </button>
+      <button class="action-btn" data-action="bow" title="鞠躬祭拜">
+        <span class="btn-icon">🙏</span>
+        <span class="btn-label">祭拜</span>
+      </button>
+      <button class="action-btn" data-action="fruit" title="供奉水果">
+        <span class="btn-icon">🍊</span>
+        <span class="btn-label">供果</span>
+      </button>
+      <button class="action-btn" data-action="paper_money" title="燒紙錢">
+        <span class="btn-icon">💴</span>
+        <span class="btn-label">紙錢</span>
+      </button>
+      <button class="action-btn" data-action="flower" title="獻花">
+        <span class="btn-icon">🌸</span>
+        <span class="btn-label">獻花</span>
+      </button>
+    </div>
+    <div id="grave-status"></div>
+  </div>
+
+  <!-- Chat -->
+  <div id="chat-container">
+    <div id="chat-messages"></div>
+    <div id="chat-input-row">
+      <input type="text" id="chat-input" placeholder="輸入訊息…" maxlength="120" />
+      <button id="chat-send">發送</button>
+    </div>
+  </div>
+
+  <!-- Activity Feed -->
+  <div id="activity-feed"></div>
+
+  <!-- Crosshair -->
+  <div id="crosshair">+</div>
+
+  <!-- Three.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- Socket.io client -->
+  <script src="/socket.io/socket.io.js"></script>
+  <!-- Game -->
+  <script src="js/world.js"></script>
+  <script src="js/network.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
